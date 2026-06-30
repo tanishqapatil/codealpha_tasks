@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/feed.css">
+</head>
+<body>
+<header class="topnav">
+<div class="topnav-inner">
+<a href="/" class="wordmark">Plume<span class="dot">.</span></a>
+<nav class="topnav-actions">
+<a href="/" class="nav-link active">Feed</a>
+<a href="/profile.html?u=mira" class="nav-link">Profile</a>
+<div class="nav-auth" id="navAuth"></div>
+</nav>
+</div>
+</header>
+
+<main class="layout">
+<section class="feed-col">
+<div class="feed-tabs" role="tablist">
+<button class="tab active" data-feed="explore" role="tab">Explore</button>
+<button class="tab" data-feed="following" role="tab">Following</button>
+</div>
+
+<div class="composer" id="composer">
+<div class="composer-avatar" id="composerAvatar"></div>
+<div class="composer-body">
+<textarea id="composerText" class="composer-input" placeholder="What are you working on?" rows="2"></textarea>
+<input id="composerImage" class="composer-image-input" type="text" placeholder="Optional image URL (https://…)">
+<div class="composer-actions">
+<span class="char-count" id="charCount">500</span>
+<button id="composerSubmit" class="btn btn-primary" disabled>Post</button>
+</div>
+</div>
+</div>
+
+<div id="feedContainer" class="feed"></div>
+<div id="emptyState" class="empty-state" hidden>
+<h3>No posts here yet</h3>
+<p>Be the first to put something into the world.</p>
+</div>
+</section>
+
+<aside class="sidebar-col">
+<div class="card who-card">
+<h4 class="sidebar-title">Voices to follow</h4>
+<div id="suggestedUsers"></div>
+</div>
+<div class="card about-card">
+<h4 class="sidebar-title">About Plume</h4>
+<p>A small place for slow posts. No metrics in the bio, no algorithmic timeline. Just people you choose to hear from.</p>
+<p class="muted small">Built as a design study.</p>
+</div>
+</aside> </main>
+
+<script src="/js/utils.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/feed.js"></script>
+</body>
+</html>

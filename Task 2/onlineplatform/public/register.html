@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join · Plume</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+<main class="auth-page">
+<div class="auth-card">
+<a href="/" class="wordmark wordmark-lg">Plume<span class="dot">.</span></a>
+<h1 class="auth-title">Make a small place for yourself.</h1>
+<p class="auth-sub">A username, a password, and a corner of the internet that's yours.</p>
+<form id="authForm" class="auth-form">
+<label class="field">
+<span class="field-label">Display name</span>
+<input type="text" name="displayName" maxlength="40">
+</label>
+<label class="field">
+<span class="field-label">Username</span>
+<input type="text" name="username" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+">
+</label>
+<label class="field">
+<span class="field-label">Email</span>
+<input type="email" name="email" required>
+</label>
+<label class="field">
+<span class="field-label">Password</span>
+<input type="password" name="password" required minlength="6" autocomplete="new-password">
+</label>
+<div class="auth-error" id="authError" hidden></div>
+<button type="submit" class="btn btn-primary btn-block">Create account</button>
+</form>
+<p class="auth-switch">Already here? <a href="/login.html">Sign in</a>.</p>
+</div>
+</main>
+<script src="/js/utils.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+document.getElementById('authForm').addEventListener('submit', async (e) => {
+e.preventDefault();
+const fd = new FormData(e.target);
+const err = document.getElementById('authError');
+err.hidden = true;
+const res = await api.register({
+displayName: fd.get('displayName'),
+username: fd.get('username'),
+email: fd.get('email'),
+password: fd.get('password'),
+});
+if (res.error) { err.textContent = res.error; err.hidden = false; return; }
+window.location.href = '/';
+});
+</script>
+</body>
+</html>

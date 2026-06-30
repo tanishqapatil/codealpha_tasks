@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Orders | Maison Verte</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand-logo" style="grid-column: 2; margin: 0 auto;">Maison Verte</a>
+      <nav class="secondary-nav" style="grid-column: 3;">
+        <button onclick="localStorage.removeItem('mv_token'); localStorage.removeItem('mv_user'); location.href='/login'">Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container orders-page orders">
+    <h1 style="margin-bottom:2rem; text-align:center">Order History</h1>
+    
+    <div id="ordersList">
+      <!-- Injected by orders.js -->
+    </div>
+  </main>
+
+  <div id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

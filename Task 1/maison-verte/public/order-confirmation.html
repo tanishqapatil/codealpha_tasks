@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | Maison Verte</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="site-header" style="background:transparent; border:none">
+    <div class="container nav-wrap" style="grid-template-columns: 1fr;">
+      <a href="/" class="brand-logo" style="margin:0 auto">Maison Verte</a>
+    </div>
+  </header>
+
+  <main class="confirmation">
+    <svg class="seal" viewBox="0 0 200 200">
+      <path id="sealPathConf" d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+      <text><textPath href="#sealPathConf" startOffset="0%">MAISON VERTE · NATURAL HOME · EST. 2024 · </textPath></text>
+      <!-- Small hand-drawn leaf glyph in the center -->
+      <path d="M100,80 Q120,60 120,100 Q120,120 100,120 Q80,120 80,100 Q80,60 100,80 Z" fill="var(--moss)" />
+    </svg>
+    
+    <h1>Order Confirmed.</h1>
+    <p>Thank you for choosing Maison Verte. Your pieces will be packed with care and shipped shortly.</p>
+    
+    <div class="confirmation-card" id="confDetails" hidden>
+      <h3 style="margin-bottom:1.5rem; font-family:var(--font-body)">Order #<span id="confOrderNum"></span></h3>
+      <div id="confItems" style="margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--twig)"></div>
+      <div class="row"><span>Subtotal</span> <span id="confSub"></span></div>
+      <div class="row"><span>Shipping</span> <span id="confShip"></span></div>
+      <div class="row total"><span>Total</span> <span id="confTotal"></span></div>
+    </div>
+
+    <a href="/products" class="btn btn-primary">Continue Shopping</a>
+  </main>
+  
+  <div id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const id = new URLSearchParams(location.search).get('id');
+      if (!id) return;
+      try {
+        const order = await api(`/orders/${id}`);
+        document.getElementById('confDetails').hidden = false;
+        document.getElementById('confOrderNum').textContent = order.orderNumber;
+        document.getElementById('confItems').innerHTML = order.items.map(i => `
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.95rem">
+            <span>${i.name} × ${i.qty}</span>
+            <span>$${(i.price * i.qty).toFixed(2)}</span>
+          </div>
+        `).join('');
+        document.getElementById('confSub').textContent = `$${order.subtotal.toFixed(2)}`;
+        document.getElementById('confShip').textContent = order.shipping === 0 ? 'Free' : `$${order.shipping.toFixed(2)}`;
+        document.getElementById('confTotal').textContent = `$${order.total.toFixed(2)}`;
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

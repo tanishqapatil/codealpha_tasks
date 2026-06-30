@@ -1,0 +1,400 @@
+/* ============================================================
+   PLUME — Profile Styles
+   Banner, avatar, stats, posts
+   ============================================================ */
+
+.profile-page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Banner ---- */
+.profile-banner {
+  width: 100%;
+  height: 280px;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-overlay);
+}
+
+.profile-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.profile-banner:hover img {
+  transform: scale(1.03);
+}
+
+.profile-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(11,11,15,0.7) 100%);
+  pointer-events: none;
+}
+
+/* ---- Profile Header ---- */
+.profile-header {
+  position: relative;
+  margin-top: -50px;
+  padding: 0 24px;
+  margin-bottom: 28px;
+  animation: fadeInUp 0.5s var(--ease-out) both;
+}
+
+.profile-avatar-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+.profile-avatar-wrap .avatar-xl {
+  border: 4px solid var(--bg-base);
+  box-shadow: 0 0 0 2px var(--border), var(--shadow-lg);
+}
+
+.profile-info {
+  margin-top: 16px;
+}
+
+.profile-display-name {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 2px;
+}
+
+.profile-username {
+  color: var(--text-tertiary);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.profile-bio {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 520px;
+  margin-bottom: 18px;
+}
+
+/* ---- Stats ---- */
+.profile-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat a { color: inherit; transition: color 0.15s; }
+.stat a:hover { color: var(--ember-light); }
+
+/* ---- Actions ---- */
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-follow {
+  padding: 9px 24px;
+}
+
+.btn-following {
+  background: var(--bg-surface);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+.btn-following:hover {
+  border-color: var(--ember);
+  color: var(--ember-light);
+  background: var(--ember-glow);
+}
+
+/* ---- Profile Posts ---- */
+.profile-posts {
+  margin-top: 32px;
+}
+
+.profile-posts-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  margin-bottom: 18px;
+  font-weight: 700;
+  font-family: 'Instrument Sans', sans-serif;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Reuse feed post-card styles */
+.profile-posts .post-card {
+  animation: fadeInUp 0.4s var(--ease-out) both;
+}
+
+/* ---- Edit Profile Modal ---- */
+.profile-edit-section {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 20px;
+  animation: fadeInUp 0.3s var(--ease-out) both;
+}
+
+.profile-edit-section h3 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: var(--text-primary);
+}
+
+.profile-edit-section .field {
+  margin-bottom: 14px;
+}
+
+.profile-edit-section textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  min-height: 80px;
+  transition: border-color 0.2s;
+}
+
+.profile-edit-section textarea:focus,
+.profile-edit-section input:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px var(--ember-glow);
+}
+
+.profile-edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---- Clickable Stats ---- */
+.stat-clickable {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 6px 12px;
+  margin: -6px -4px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, color 0.2s;
+}
+
+.stat-clickable:hover {
+  background: var(--bg-hover);
+}
+
+.stat-clickable:hover .stat-value {
+  color: var(--ember-light);
+}
+
+/* ---- Followers / Following Modal ---- */
+.userlist-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.userlist-overlay.is-open {
+  opacity: 1;
+}
+
+.userlist-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 70vh;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 80px -20px rgba(240, 90, 60, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.userlist-overlay.is-open .userlist-modal {
+  transform: scale(1) translateY(0);
+}
+
+.userlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.userlist-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.userlist-close {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.userlist-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.userlist-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-overlay) transparent;
+}
+
+.userlist-body::-webkit-scrollbar { width: 6px; }
+.userlist-body::-webkit-scrollbar-track { background: transparent; }
+.userlist-body::-webkit-scrollbar-thumb { background: var(--bg-overlay); border-radius: 3px; }
+
+.userlist-loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.userlist-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-tertiary);
+}
+
+.userlist-empty-icon {
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.userlist-empty p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* User row */
+.userlist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  transition: background 0.15s;
+}
+
+.userlist-row:hover {
+  background: var(--bg-hover);
+}
+
+.userlist-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.userlist-row-left:hover {
+  color: inherit;
+}
+
+.userlist-row-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.userlist-row-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.userlist-row-left:hover .userlist-row-name {
+  color: var(--ember-light);
+}
+
+.userlist-row-handle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.userlist-row-btn {
+  flex-shrink: 0;
+  margin-left: 12px;
+  text-decoration: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .profile-page { padding: 0 16px 60px; }
+  .profile-banner { height: 200px; border-radius: 0 0 var(--radius) var(--radius); }
+  .profile-header { padding: 0 12px; }
+  .profile-display-name { font-size: 24px; }
+  .profile-stats { gap: 16px; }
+
+  .userlist-modal {
+    max-width: calc(100% - 32px);
+    max-height: 80vh;
+    border-radius: var(--radius);
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in · Plume</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+<main class="auth-page">
+<div class="auth-card">
+<a href="/" class="wordmark wordmark-lg">Plume<span class="dot">.</span></a>
+<h1 class="auth-title">Welcome back.</h1>
+<p class="auth-sub">Sign in to pick up where you left off.</p>
+<form id="authForm" class="auth-form">
+<label class="field">
+<span class="field-label">Email</span>
+<input type="email" name="email" required autocomplete="email">
+</label>
+<label class="field">
+<span class="field-label">Password</span>
+<input type="password" name="password" required autocomplete="current-password">
+</label>
+<div class="auth-error" id="authError" hidden></div>
+<button type="submit" class="btn btn-primary btn-block">Sign in</button>
+</form>
+<p class="auth-switch">No account yet? <a href="/register.html">Make one</a>.</p>
+<p class="auth-hint muted small">Try mira@plume.test / password123</p>
+</div>
+</main>
+<script src="/js/utils.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+document.getElementById('authForm').addEventListener('submit', async (e) => {
+e.preventDefault();
+const fd = new FormData(e.target);
+const err = document.getElementById('authError');
+err.hidden = true;
+const res = await api.login(fd.get('email'), fd.get('password'));
+if (res.error) { err.textContent = res.error; err.hidden = false; return; }
+window.location.href = '/';
+});
+</script>
+</body>
+</html>

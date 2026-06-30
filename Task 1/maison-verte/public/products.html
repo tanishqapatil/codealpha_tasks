@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Maison Verte</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <!-- Header... we will keep it simple here, ideally a template but it's vanilla -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <nav class="primary-nav">
+        <a href="/products?category=linens">Linens</a>
+        <a href="/products?category=ceramics">Ceramics</a>
+        <a href="/products?category=botanicals">Botanicals</a>
+        <a href="/products?category=apothecary">Apothecary</a>
+      </nav>
+      <a href="/" class="brand-logo">Maison Verte</a>
+      <nav class="secondary-nav">
+        <button class="search-toggle">Search</button>
+        <a href="/login" class="auth-link">Log In</a>
+        <button data-open-cart>Cart <span class="cart-count" hidden>0</span></button>
+      </nav>
+    </div>
+    <div id="searchPanel" hidden style="background:var(--paper); border-bottom:1px solid var(--twig); padding:1rem 0;">
+      <div class="container" style="display:flex; gap:1rem; align-items:center;">
+        <input type="text" id="productSearch" class="search-input" style="flex:1" placeholder="Search the collection..." onkeydown="if(event.key === 'Enter') { location.href='/products?search=' + this.value; }">
+        <button class="btn btn-secondary" style="padding:0.5rem 1.5rem" onclick="location.href='/products?search=' + document.getElementById('productSearch').value;">Search</button>
+        <button data-close-search style="background:none; border:none; cursor:pointer; color:var(--stone)">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:4rem 0;">
+    <h1 style="margin-bottom:2rem;">The Collection</h1>
+    
+    <div class="shop-header">
+      <div class="filter-chips">
+        <button class="chip is-active" data-category="all">All</button>
+        <button class="chip" data-category="linens">Linens</button>
+        <button class="chip" data-category="ceramics">Ceramics</button>
+        <button class="chip" data-category="botanicals">Botanicals</button>
+        <button class="chip" data-category="apothecary">Apothecary</button>
+      </div>
+      <div class="shop-controls">
+        <button id="resetFilters" class="btn btn-secondary" style="padding:0.5rem 1rem; font-size:0.8rem;">Reset Filters</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="product-grid">
+      <!-- Injected by products.js -->
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <h3>No matches yet — try a softer search.</h3>
+      <p>We couldn't find anything matching your filters.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2024 Maison Verte.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="cartDrawerOverlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="drawer-close" data-close-cart>&times;</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems"></div>
+      <div class="drawer-footer" id="cartDrawerFooter" hidden>
+        <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; font-family:var(--font-display); font-size:1.2rem; color:var(--moss);">
+          <span>Subtotal</span>
+          <span id="cartDrawerSubtotal">$0.00</span>
+        </div>
+        <a href="/checkout" class="btn btn-primary" style="width:100%">Checkout</a>
+      </div>
+    </div>
+  </div>
+  <div id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/products.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Parse URL params for initial filters
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('category');
+      const search = params.get('search');
+      if (cat) {
+        state.filter.category = cat;
+      }
+      if (search) {
+        state.filter.search = search.toLowerCase().trim();
+        const searchInput = document.getElementById('productSearch');
+        if (searchInput) searchInput.value = search;
+      }
+    });
+  </script>
+</body>
+</html>

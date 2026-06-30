@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Maison Verte</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand-logo" style="grid-column: 2; margin: 0 auto;">Maison Verte</a>
+      <nav class="secondary-nav" style="grid-column: 3;">
+        <button data-open-cart>Cart <span class="cart-count" hidden>0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container cart-page">
+    <h1 style="margin-bottom:2rem;">Your Cart</h1>
+    
+    <div class="cart-page-grid">
+      <div class="cart-page-items">
+        <!-- Injected by cart.js -->
+      </div>
+      
+      <div class="cart-summary" hidden>
+        <h3>Order Summary</h3>
+        <div style="margin-top:2rem;">
+          <div class="row">
+            <span>Subtotal</span>
+            <span data-page-subtotal>$0.00</span>
+          </div>
+          <div class="row">
+            <span>Shipping</span>
+            <span data-page-shipping>$0.00</span>
+          </div>
+          <div class="row total">
+            <span>Total</span>
+            <span data-page-total>$0.00</span>
+          </div>
+        </div>
+        <a href="/checkout" class="btn btn-primary" style="width:100%; margin-top:2rem;">Proceed to Checkout</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Keep drawer around for global header -->
+  <div class="drawer-overlay" id="cartDrawerOverlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="drawer-close" data-close-cart>&times;</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems"></div>
+      <div class="drawer-footer" id="cartDrawerFooter" hidden>
+        <a href="/checkout" class="btn btn-primary" style="width:100%">Checkout</a>
+      </div>
+    </div>
+  </div>
+  
+  <div id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

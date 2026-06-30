@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Maison Verte</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <nav class="primary-nav">
+        <a href="/products?category=linens">Linens</a>
+        <a href="/products?category=ceramics">Ceramics</a>
+        <a href="/products?category=botanicals">Botanicals</a>
+        <a href="/products?category=apothecary">Apothecary</a>
+      </nav>
+      <a href="/" class="brand-logo">Maison Verte</a>
+      <nav class="secondary-nav">
+        <button class="search-toggle" aria-label="Search">Search</button>
+        <a href="/login" class="auth-link">Log In</a>
+        <button data-open-cart aria-label="Cart">Cart <span class="cart-count" hidden>0</span></button>
+        <button class="menu-toggle" aria-label="Menu">Menu</button>
+      </nav>
+    </div>
+    <!-- Search Panel -->
+    <div id="searchPanel" hidden style="background:var(--paper); border-bottom:1px solid var(--twig); padding:1rem 0;">
+      <div class="container" style="display:flex; gap:1rem; align-items:center;">
+        <input type="text" id="globalSearchInput" class="search-input" style="flex:1" placeholder="Search the collection..." onkeydown="if(event.key === 'Enter') { location.href='/products?search=' + this.value; }">
+        <button class="btn btn-secondary" style="padding:0.5rem 1.5rem" onclick="location.href='/products?search=' + document.getElementById('globalSearchInput').value;">Search</button>
+        <button data-close-search style="background:none; border:none; cursor:pointer; color:var(--stone)">Close</button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" hidden style="background:var(--paper); border-bottom:1px solid var(--twig); padding:1rem 0; position:absolute; width:100%; z-index:150;">
+      <div class="container" style="display:flex; flex-direction:column; gap:1rem;">
+        <a href="/products?category=linens" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Linens</a>
+        <a href="/products?category=ceramics" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Ceramics</a>
+        <a href="/products?category=botanicals" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Botanicals</a>
+        <a href="/products?category=apothecary" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Apothecary</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pdp">
+    <div style="grid-column:1/-1; margin-bottom: 2rem;">
+      <button onclick="history.back()" style="background:none; border:none; color:var(--stone); cursor:pointer; font-family:var(--font-sans); text-transform:uppercase; letter-spacing:0.05em; font-size:0.85rem; padding: 0.5rem 0;">&larr; Back to Shop</button>
+    </div>
+    <div class="pdp-gallery">
+      <div class="pdp-main-image">
+        <img src="" alt="Product Image">
+      </div>
+      <div class="pdp-thumbs"></div>
+    </div>
+    
+    <div class="pdp-info">
+      <div>
+        <span class="pdp-cat"></span>
+        <h1 class="pdp-name"></h1>
+        <div class="pdp-price"></div>
+      </div>
+      
+      <p class="pdp-desc"></p>
+      
+      <div class="pdp-actions">
+        <div class="qty-selector">
+          <button data-qty-dec>−</button>
+          <span data-qty>1</span>
+          <button data-qty-inc>+</button>
+        </div>
+        <button class="btn btn-primary" data-add-to-cart style="flex:1">Add to Cart</button>
+      </div>
+
+      <div class="tab-headers">
+        <button class="is-active" data-tab="details">Details</button>
+        <button data-tab="shipping">Shipping & Returns</button>
+      </div>
+      
+      <div id="details" class="tab-panel">
+        <div style="margin-bottom:0.5rem"><strong>Material:</strong> <span data-material></span></div>
+        <div><strong>Maker:</strong> <span data-maker></span></div>
+      </div>
+      
+      <div id="shipping" class="tab-panel" hidden>
+        <p>Free carbon-neutral shipping on orders over $75. Standard shipping is $8. Returns accepted within 30 days in original condition.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="drawer-overlay" id="cartDrawerOverlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="drawer-close" data-close-cart>&times;</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems"></div>
+      <div class="drawer-footer" id="cartDrawerFooter" hidden>
+        <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; font-family:var(--font-display); font-size:1.2rem; color:var(--moss);">
+          <span>Subtotal</span>
+          <span id="cartDrawerSubtotal">$0.00</span>
+        </div>
+        <a href="/checkout" class="btn btn-primary" style="width:100%">Checkout</a>
+      </div>
+    </div>
+  </div>
+  <div id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/product.js"></script>
+</body>
+</html>

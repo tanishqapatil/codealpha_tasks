@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Verte | Premium Natural Home Goods</title>
+  <meta name="description" content="Premium natural home goods: linen bedding, hand-thrown ceramics, living botanicals.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <nav class="primary-nav">
+        <a href="/products?category=linens">Linens</a>
+        <a href="/products?category=ceramics">Ceramics</a>
+        <a href="/products?category=botanicals">Botanicals</a>
+        <a href="/products?category=apothecary">Apothecary</a>
+      </nav>
+      <a href="/" class="brand-logo">Maison Verte</a>
+      <nav class="secondary-nav">
+        <button class="search-toggle" aria-label="Search">Search</button>
+        <a href="/login" class="auth-link">Log In</a>
+        <button data-open-cart aria-label="Cart">Cart <span class="cart-count" hidden>0</span></button>
+        <button class="menu-toggle" aria-label="Menu">Menu</button>
+      </nav>
+    </div>
+    
+    <!-- Search Panel -->
+    <div id="searchPanel" hidden style="background:var(--paper); border-bottom:1px solid var(--twig); padding:1rem 0;">
+      <div class="container" style="display:flex; gap:1rem; align-items:center;">
+        <input type="text" id="globalSearchInput" class="search-input" style="flex:1" placeholder="Search the collection..." onkeydown="if(event.key === 'Enter') { location.href='/products?search=' + this.value; }">
+        <button class="btn btn-secondary" style="padding:0.5rem 1.5rem" onclick="location.href='/products?search=' + document.getElementById('globalSearchInput').value;">Search</button>
+        <button data-close-search style="background:none; border:none; cursor:pointer; color:var(--stone)">Close</button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" hidden style="background:var(--paper); border-bottom:1px solid var(--twig); padding:1rem 0; position:absolute; width:100%; z-index:150;">
+      <div class="container" style="display:flex; flex-direction:column; gap:1rem;">
+        <a href="/products?category=linens" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Linens</a>
+        <a href="/products?category=ceramics" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Ceramics</a>
+        <a href="/products?category=botanicals" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Botanicals</a>
+        <a href="/products?category=apothecary" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.05em">Apothecary</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="hero-content">
+        <span class="eyebrow">The Spring Edit</span>
+        <h1>A slow, warm approach to home.</h1>
+        <p class="lede">Cotton handwoven in Varanasi, stoneware thrown in Khurja, and botanicals grown slowly in Auroville. Goods made to last.</p>
+        <a href="/products" class="btn btn-primary" style="margin-top:2rem;">Shop the Collection</a>
+      </div>
+      <div class="hero-visual">
+        <img src="https://picsum.photos/seed/mv-hero/800/1000" alt="Beautiful natural home goods" />
+        <svg class="seal" viewBox="0 0 200 200">
+          <path id="sealPath" d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+          <text><textPath href="#sealPath" startOffset="0%">MAISON VERTE · NATURAL HOME · EST. 2024 · </textPath></text>
+          <!-- Small hand-drawn leaf glyph in the center -->
+          <path d="M100,80 Q120,60 120,100 Q120,120 100,120 Q80,120 80,100 Q80,60 100,80 Z" fill="var(--moss)" />
+        </svg>
+      </div>
+    </section>
+
+    <svg class="divider" viewBox="0 0 100 20" fill="none">
+      <path d="M0 10 Q25 0 50 10 T100 10" stroke-width="1.5"/>
+    </svg>
+
+    <section class="container">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2rem;">
+        <h2>Explore the Core Collection</h2>
+        <a href="/products" style="text-transform:uppercase; font-size:0.85rem; letter-spacing:0.1em; color:var(--clay)">View all</a>
+      </div>
+      <div class="product-grid" id="featuredGrid">
+        <!-- Loaded dynamically from the database -->
+      </div>
+    </section>
+
+    <script>
+      // Load featured products from the actual database
+      document.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const products = await api('/products');
+          const featured = products.slice(0, 4);
+          const grid = document.getElementById('featuredGrid');
+          grid.innerHTML = featured.map(p => `
+            <article class="product-card" tabindex="0" onclick="location.href='/product?id=${p._id}'">
+              <div class="product-media">
+                ${p.badge ? `<span class="product-badge badge-new">${p.badge}</span>` : ''}
+                <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+              </div>
+              <div class="product-info">
+                <span class="product-category">${p.category}</span>
+                <h3 class="product-name">${p.name}</h3>
+                <span class="product-price">$${p.price.toFixed(0)}</span>
+              </div>
+            </article>
+          `).join('');
+        } catch (err) {
+          console.error('Failed to load featured products', err);
+        }
+      });
+    </script>
+
+    <svg class="divider" viewBox="0 0 100 20" fill="none">
+      <path d="M0 10 Q25 20 50 10 T100 10" stroke-width="1.5"/>
+    </svg>
+
+    <section class="container story" style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;">
+      <div style="background:var(--sand); aspect-ratio:4/3; border-radius:var(--radius-lg); overflow:hidden;">
+        <img src="https://picsum.photos/seed/mv-story/1000/800" alt="Pottery making" style="width:100%; height:100%; object-fit:cover;" />
+      </div>
+      <div style="max-width:400px">
+        <span class="eyebrow">Our Story</span>
+        <h2 style="margin:1rem 0">Made by hand, not by machine.</h2>
+        <p>We work directly with artisans in Varanasi, Jaipur, and Auroville to bring you goods that carry the warmth of human hands. Nothing is perfect, and that's the point.</p>
+        <a href="/products" class="btn btn-secondary" style="margin-top:1.5rem">Read the manifesto</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand-logo" style="color:var(--paper); font-size:2rem; display:block; margin-bottom:1rem;">Maison Verte</a>
+          <p style="color:var(--sand); max-width:30ch; font-size:0.9rem;">Premium natural home goods. Linen, ceramics, botanicals, and apothecary.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="/products?category=linens">Linens</a></li>
+            <li><a href="/products?category=ceramics">Ceramics</a></li>
+            <li><a href="/products?category=botanicals">Botanicals</a></li>
+            <li><a href="/products?category=apothecary">Apothecary</a></li>
+            <li><a href="/products">All Products</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>About</h4>
+          <ul class="footer-links">
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">The Makers</a></li>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Maison Verte. All rights reserved.</span>
+        <span>Made with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay -->
+  <div class="drawer-overlay" id="cartDrawerOverlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="drawer-close" data-close-cart aria-label="Close cart">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems">
+        <!-- Dynamically injected -->
+      </div>
+      <div class="drawer-footer" id="cartDrawerFooter" hidden>
+        <div style="background:rgba(244, 239, 227, 0.5); padding:1rem; border-radius:var(--radius-md); margin-bottom:1.5rem;">
+          <div id="shippingProgressText" style="font-size:0.85rem; color:var(--moss); margin-bottom:0.5rem; text-align:center;">Add <strong>$X</strong> more for free shipping</div>
+          <div style="height:6px; background:var(--twig); border-radius:3px; overflow:hidden;">
+            <div id="shippingProgressFill" style="height:100%; width:0%; background:var(--clay); transition:width 0.3s ease;"></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; font-family:var(--font-display); font-size:1.2rem; color:var(--moss);">
+          <span>Subtotal</span>
+          <span id="cartDrawerSubtotal">$0.00</span>
+        </div>
+        <a href="/cart" class="btn btn-secondary" style="width:100%; margin-bottom:0.5rem">View Cart</a>
+        <a href="/checkout" class="btn btn-primary" style="width:100%">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
